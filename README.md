@@ -5,6 +5,21 @@ A local-first journaling app for iOS built with SwiftUI + SwiftData. Entries are
 - On-device only — no network calls, no external LLM APIs
 - No CloudKit sync, no accounts, single user
 - iOS 26+ (Foundation Models requires it)
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/journal-list.png" width="240" alt="Entries list"></td>
+    <td><img src="docs/screenshots/journal-write-down.png" width="240" alt="Auto-generated tags"></td>
+    <td><img src="docs/screenshots/journal-ask.png" width="240" alt="Ask your journal"></td>
+  </tr>
+  <tr>
+    <td align="center">Entries list</td>
+    <td align="center">Write down thoughts</td>
+    <td align="center">Ask your journal</td>
+  </tr>
+</table>
 ## Data model
 
 `JournalEntry.swift`:
