@@ -1,11 +1,3 @@
-# AI Journal
-
-A local-first journaling app for iOS built with SwiftUI + SwiftData. Entries are plain text, and Apple Intelligence (the Foundation Models framework, on-device) provides automatic tag suggestions and a grounded "Ask your journal" Q&A experience.
-
-- On-device only — no network calls, no external LLM APIs
-- No CloudKit sync, no accounts, single user
-- iOS 26+ (Foundation Models requires it)
-
 ## Screenshots
 
 <table>
@@ -20,6 +12,14 @@ A local-first journaling app for iOS built with SwiftUI + SwiftData. Entries are
     <td align="center">Ask your journal</td>
   </tr>
 </table>
+
+# AI Journal
+
+A local-first journaling app for iOS built with SwiftUI + SwiftData. Entries are plain text, and Apple Intelligence (the Foundation Models framework, on-device) provides automatic tag suggestions and a grounded "Ask your journal" Q&A experience.
+
+- On-device only — no network calls, no external LLM APIs
+- No CloudKit sync, no accounts, single user
+- iOS 26+ (Foundation Models requires it)
 ## Data model
 
 `JournalEntry.swift`:
