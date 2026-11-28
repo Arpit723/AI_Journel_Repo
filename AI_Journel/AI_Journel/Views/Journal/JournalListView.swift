@@ -67,7 +67,7 @@ struct ContentView: View {
                 EntryEditorView(checker: checker)
             }
             .sheet(isPresented: $showingSearchDebug) {
-                DebugSearchView()
+                DebugSearchView(checker: checker)
             }
             .task {
                 checker.refresh()

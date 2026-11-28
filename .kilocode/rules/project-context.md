@@ -21,7 +21,7 @@ and a grounded Ask/Q&A screen.
 - Ask screen: single question in, single grounded answer out — no chat history,
   no streaming responses.
 
-## Architecture (verified 2026-09-23)
+## Architecture (verified 2026-11-28)
 
 ```
 AI_Journel/AI_Journel/
@@ -41,8 +41,10 @@ AI_Journel/AI_Journel/
 └── Views/
     ├── MainTabView.swift        # TabView: "Journal" (ContentView) + "Ask" (AskView)
     │                            #   + "Patterns" (TagFrequencyView) tabs
-    ├── DebugSearchView.swift    # TEMPORARY console debug harness for SemanticSearch
-    │                            #   (Journal toolbar → Debug menu)
+    ├── DebugSearchView.swift    # TEMPORARY debug harness for SemanticSearch (Journal toolbar → Debug
+    │                            #   menu); takes `checker`, renders matches in-sheet (rank/date/
+    │                            #   score/body, tap → EntryDetailView); outcomes: found / noMatches /
+    │                            #   unavailable (sentence-embedding model missing)
     ├── Journal/
     │   ├── JournalListView.swift  # struct ContentView (type name ≠ file name): reverse-sorted
     │   │                          #   @Query list, add sheet, swipe delete; EntryRowView also here
@@ -99,6 +101,22 @@ moving, or renaming source files requires **no** .xcodeproj edits).
   answer that."
 - The Sources list shown in the UI must be the exact matches passed to the prompt.
 
+### Semantic search harness (DebugSearchView)
+- `DebugSearchView(checker:)` — `ContentView` passes its own checker, same as `EntryEditorView`.
+- `SemanticSearch.rankedMatches` returns top-k with NO score threshold, so `noMatches` with a
+  non-empty journal means the sentence-embedding model is missing: detect with
+  `SemanticSearch.embedding(for: query) == nil` and say so — never show "nothing matched".
+
+### UI tests
+- `AI_JournelUITests/AI_JournelUITests.swift` covers the search harness: results shown in-app,
+  tap → entry detail, and the "isn't available" message.
+- Fresh simulators lack the sentence-embedding model (drift #5), so the two result tests
+  `XCTSkip` there while the unavailable-message test runs — and the reverse where the model
+  exists. The availability check retries for 10 s: the first lookup in a cold process can
+  return nil even where the model is installed.
+- The journal list behind a presented sheet stays in the accessibility tree, so a result
+  cannot be found by label alone (assert on the count increasing, or on hittability).
+
 ### Misc
 - Tag pills: `TagPillRow(tags: entry.tags.map { TagPillData(label: $0, isAISourced: true) })`
   — AI-sourced styling is correct for all current tags.
@@ -117,3 +135,9 @@ moving, or renaming source files requires **no** .xcodeproj edits).
    layout, `AddEntryView`, and `ContentView.swift` paths that no longer exist.
 4. `DebugSearchView` is a temporary harness wired into the Journal toolbar Debug
    menu — remove before any release build.
+5. **Fresh simulators can't run semantic search.** Apple's sentence-embedding model ships
+   as an on-demand asset (`com.apple.linguisticdata`) that newly created simulators never
+   receive: `NLEmbedding.sentenceEmbedding(for: .english)` returns nil and `SemanticSearch`
+   finds nothing. The developer's "iPhone 18 Pro Max" simulator (created 2026-10-08) has
+   the asset, which is why search works there. `AskView` has no state for this case — it
+   shows "I don't have enough journal entries to answer that." when the model is missing.

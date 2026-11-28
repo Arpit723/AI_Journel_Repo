@@ -15,6 +15,10 @@ on 2026-09-23 — and/or runtime-confirmed by the developer):
   blocked by AI availability; failed/unavailable generation keeps existing tags.
 - Semantic retrieval: NLEmbedding + cosine similarity with caching
   (`Services/EmbeddingService.swift`) — developer-verified via console harness.
+- Semantic search results shown in-app (`Views/DebugSearchView.swift`, 2026-11-28): the
+  Debug harness lists matches in the sheet (rank, date, score, body; tap → entry) instead
+  of only printing them; says so when the sentence-embedding model is missing. Runtime-
+  verified by UI tests on a clone of the dev simulator.
 - Ask/RAG screen (`Views/Ask/AskView.swift` + `Services/RAGService.swift`):
   k=5 retrieval, 0.30 relevance threshold, grounded prompt with forced fallback
   sentence, Sources list, AI-unavailable messaging.
@@ -33,7 +37,7 @@ verified only by code inspection):
 
 **Not started:**
 - End-user Search screen (semantic engine exists but is reachable only through
-  the temporary Debug harness).
+  the temporary Debug harness, which now shows its results in-app).
 - Tags/Browse management, Related Entries, Settings (AI status row, PCC opt-in),
   multimodal, iPad layout.
 
@@ -53,6 +57,21 @@ verified only by code inspection):
    (fresh install).
 7. Edit-entry, skip-regeneration, and pattern-view behaviors still need their
    manual simulator checks (see "Implemented but not runtime-verified").
+8. **Fresh simulators can't run semantic search** — they never receive Apple's
+   sentence-embedding model asset, so `SemanticSearch` finds nothing (found
+   2026-11-28). The dev simulator "iPhone 18 Pro Max" has it. `AskView` does not
+   handle this case: it answers "I don't have enough journal entries to answer
+   that." when the model is missing.
+9. **`SemanticSearch` cold-start risk (unconfirmed in the app)** — its
+   `sentenceEmbedding` is a `static let`, evaluated once per process, and the first
+   `NLEmbedding.sentenceEmbedding(for:)` lookup in a cold process was observed
+   returning nil even where the model is installed (in the UI-test runner). A nil
+   first lookup would disable search for the whole session. `EmbeddingService.swift`
+   is restricted, so this was not touched.
+10. **Embedding cache goes stale after an edit** — it is keyed by
+   `ObjectIdentifier(entry)`, so an edited entry keeps its pre-edit vector until
+   relaunch. Easier to hit now that search results link to the entry's Edit
+   button. Restricted file, not touched.
 
 ## Next Task
 
@@ -97,3 +116,10 @@ verified.
   `relevantMatches()` → UI shows the exact fallback sentence and the model is
   never called; non-empty → prompt now assumes relevance and forbids refusing
   (answers with partial coverage + one-sentence limitation instead).
+- **2026-11-28** — Semantic search results rendered in-app: `DebugSearchView` (was
+  console-only) stores the matches and lists them in the sheet — rank, date, score,
+  body; tap → `EntryDetailView`; Return key runs the search; explicit "isn't available"
+  state when the sentence-embedding model is missing. Takes `checker` from
+  `ContentView`. Three UI tests added to `AI_JournelUITests` (results appear, tap →
+  entry, unavailable message); red→green verified on a clone of the dev simulator,
+  result tests skip on simulators without the model.
