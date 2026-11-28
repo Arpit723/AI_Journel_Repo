@@ -1,5 +1,7 @@
 ## Screenshots
 
+[![Watch the demo](docs/screenshots/demo-thumb.png)](https://youtu.be/tLkVIMEY9q4)
+
 <table>
   <tr>
     <td><img src="docs/screenshots/journal-list.png" width="240" alt="Entries list"></td>
@@ -12,6 +14,8 @@
     <td align="center">Ask your journal</td>
   </tr>
 </table>
+
+
 
 # AI Journal
 
