@@ -6,14 +6,20 @@ Demo video: [link]. It shows AI Journal saving entries instantly, generating on-
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/journal-list.png" width="240" alt="Entries list"></td>
-    <td><img src="docs/screenshots/journal-write-down.png" width="240" alt="Auto-generated tags"></td>
-    <td><img src="docs/screenshots/journal-ask.png" width="240" alt="Ask your journal"></td>
+    <td><img src="docs/screenshots/journal-list.png" width="200" alt="Entries list"></td>
+    <td><img src="docs/screenshots/journal-write-down.png" width="200" alt="Write down"></td>
+    <td><img src="docs/screenshots/journal-ask.png" width="200" alt="Ask your journal"></td>
+    <td>
+      <a href="https://youtu.be/2jinRt4qwo8">
+        <img src="docs/screenshots/demo-thumb.png" width="200" alt="Watch the demo">
+      </a>
+    </td>
   </tr>
   <tr>
     <td align="center">Entries list</td>
-    <td align="center">Write down thoughts</td>
+    <td align="center">AI tags</td>
     <td align="center">Ask your journal</td>
+    <td align="center">Demo video</td>
   </tr>
 </table>
 
