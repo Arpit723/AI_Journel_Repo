@@ -1,6 +1,8 @@
 ## Screenshots
 
-[![Watch the demo](docs/screenshots/demo-thumb.png)](https://youtu.be/tLkVIMEY9q4)
+## Demo
+[![Watch the AI Journal demo](docs/screenshots/demo-thumb.png)](https://youtu.be/2jinRt4qwo8)
+Demo video: [link]. It shows AI Journal saving entries instantly, generating on-device AI tags, and answering questions about my own entries with cited sources.
 
 <table>
   <tr>
