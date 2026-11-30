@@ -16,7 +16,7 @@
   </tr>
   <tr>
     <td align="center">Entries list</td>
-    <td align="center">AI tags</td>
+    <td align="center">Write down</td>
     <td align="center">Ask your journal</td>
     <td align="center">Demo video</td>
   </tr>
