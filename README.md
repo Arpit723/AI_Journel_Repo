@@ -1,10 +1,9 @@
+
 ## Screenshots
-
-## Demo
-[![Watch the AI Journal demo](docs/screenshots/demo-thumb.png)](https://youtu.be/2jinRt4qwo8)
-Demo video: [link]. It shows AI Journal saving entries instantly, generating on-device AI tags, and answering questions about my own entries with cited sources.
-
 <table>
+
+
+
   <tr>
     <td><img src="docs/screenshots/journal-list.png" width="200" alt="Entries list"></td>
     <td><img src="docs/screenshots/journal-write-down.png" width="200" alt="Write down"></td>
